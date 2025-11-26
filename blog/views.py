@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Post
+from .forms import PostForm
 
 
 def post_list(request):
@@ -14,22 +15,25 @@ def post_detail(request, pk):
 
 def post_create(request):
     if request.method == 'POST':
-        Post.objects.create(
-            titulo=request.POST['titulo'],
-            conteudo=request.POST['conteudo']
-        )
-        return redirect('blog:post_list')
-    return render(request, 'blog/post_form.html')
+        form = PostForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('blog:post_list')
+    else:
+        form = PostForm()
+    return render(request, 'blog/post_form.html', {'form': form})
 
 
 def post_update(request, pk):
     post = get_object_or_404(Post, pk=pk)
     if request.method == 'POST':
-        post.titulo = request.POST['titulo']
-        post.conteudo = request.POST['conteudo']
-        post.save()
-        return redirect('blog:post_detail', pk=pk)
-    return render(request, 'blog/post_form.html', {'post': post})
+        form = PostForm(request.POST, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect('blog:post_detail', pk=pk)
+    else:
+        form = PostForm(instance=post)
+    return render(request, 'blog/post_form.html', {'form': form, 'post': post})
 
 
 def post_delete(request, pk):
