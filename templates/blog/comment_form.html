@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Comentar - {{ post.titulo }}{% endblock %}
+
+{% block content %}
+<h2>Comentar em "{{ post.titulo }}"</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="texto" class="form-label">Seu comentário</label>
+        <textarea name="texto" id="texto" class="form-control" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Enviar</button>
+    <a href="{% url 'blog:post_detail' post.pk %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

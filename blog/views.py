@@ -1,7 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
-from .models import Post
+from django.contrib.auth.decorators import login_required
+from .models import Post, Comment
 from .forms import PostForm
 
 
@@ -37,3 +38,16 @@ class PostDeleteView(DeleteView):
     model = Post
     template_name = 'blog/post_confirm_delete.html'
     success_url = reverse_lazy('blog:post_list')
+
+
+@login_required
+def comment_create(request, post_pk):
+    post = get_object_or_404(Post, pk=post_pk)
+    if request.method == 'POST':
+        Comment.objects.create(
+            post=post,
+            autor=request.user,
+            texto=request.POST['texto']
+        )
+        return redirect('blog:post_detail', pk=post_pk)
+    return render(request, 'blog/comment_form.html', {'post': post})

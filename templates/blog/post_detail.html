@@ -16,4 +16,21 @@
     <a href="{% url 'blog:post_delete' post.pk %}" class="btn btn-danger">Deletar</a>
     <a href="{% url 'blog:post_list' %}" class="btn btn-secondary">Voltar</a>
 </div>
+
+<hr>
+<h4>Comentários ({{ post.comments.count }})</h4>
+<a href="{% url 'blog:comment_create' post.pk %}" class="btn btn-primary btn-sm mb-3">Adicionar Comentário</a>
+
+{% for comment in post.comments.all %}
+<div class="card mb-2">
+    <div class="card-body">
+        <p class="card-text">{{ comment.texto }}</p>
+        <small class="text-muted">
+            Por {{ comment.autor.username }} em {{ comment.data_postagem|date:"d/m/Y H:i" }}
+        </small>
+    </div>
+</div>
+{% empty %}
+<p class="text-muted">Nenhum comentário ainda.</p>
+{% endfor %}
 {% endblock %}
