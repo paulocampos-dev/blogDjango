@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Exclusão - DjangoBlog{% endblock %}
+
+{% block content %}
+<h2>Confirmar Exclusão</h2>
+
+<div class="alert alert-warning">
+    <p>Tem certeza que deseja deletar o post "<strong>{{ post.titulo }}</strong>"?</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmar</button>
+    <a href="{% url 'blog:post_detail' post.pk %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
