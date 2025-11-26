@@ -6,6 +6,17 @@
 <h1>{{ post.titulo }}</h1>
 <p class="text-muted">{{ post.data_postagem|date:"d/m/Y H:i" }}</p>
 
+{% if post.categorias.exists %}
+<p>
+    <strong>Categorias:</strong>
+    {% for cat in post.categorias.all %}
+        <a href="{% url 'blog:category_detail' cat.pk %}" class="badge bg-secondary text-decoration-none">
+            {{ cat.nome }}
+        </a>
+    {% endfor %}
+</p>
+{% endif %}
+
 <div class="mt-4">
     {{ post.conteudo|safe }}
 </div>

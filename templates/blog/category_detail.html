@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.nome }}{% endblock %}
+
+{% block content %}
+<h1>{{ category.nome }}</h1>
+<p class="lead">{{ category.descricao }}</p>
+<hr>
+<h4>Posts nesta categoria:</h4>
+
+{% for post in category.posts.all %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">
+            <a href="{% url 'blog:post_detail' post.pk %}">{{ post.titulo }}</a>
+        </h5>
+        <p class="card-text text-muted">{{ post.data_postagem|date:"d/m/Y H:i" }}</p>
+    </div>
+</div>
+{% empty %}
+<p class="text-muted">Nenhum post nesta categoria.</p>
+{% endfor %}
+{% endblock %}
